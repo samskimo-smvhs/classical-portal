@@ -1,0 +1,134 @@
+{
+  "total": 14,
+  "articles": [
+    {
+      "id": 1,
+      "title": "燭之武退秦師",
+      "era": "先秦",
+      "genre": "歷史散文（左傳）",
+      "author": "左丘明",
+      "status": "completed",
+      "file": "data/articles/art_01.json"
+    },
+    {
+      "id": 2,
+      "title": "庖丁解牛",
+      "era": "先秦",
+      "genre": "哲理散文（莊子）",
+      "author": "莊周",
+      "status": "completed",
+      "file": "data/articles/art_02.json"
+    },
+    {
+      "id": 3,
+      "title": "蘭亭集序",
+      "era": "魏晉",
+      "genre": "序跋類散文",
+      "author": "王羲之",
+      "status": "completed",
+      "file": "data/articles/art_03.json"
+    },
+    {
+      "id": 4,
+      "title": "桃花源記",
+      "era": "魏晉",
+      "genre": "寓言雜記",
+      "author": "陶淵明",
+      "status": "completed",
+      "file": "data/articles/art_04.json"
+    },
+    {
+      "id": 5,
+      "title": "師說",
+      "era": "唐代",
+      "genre": "論辨類散文（說）",
+      "author": "韓愈",
+      "status": "completed",
+      "file": "data/articles/art_05.json"
+    },
+    {
+      "id": 6,
+      "title": "種樹郭橐駝傳",
+      "era": "唐代",
+      "genre": "傳記寓言散文",
+      "author": "柳宗元",
+      "status": "completed",
+      "file": "data/articles/art_06.json"
+    },
+    {
+      "id": 7,
+      "title": "始得西山宴遊記",
+      "era": "唐代",
+      "genre": "山水遊記",
+      "author": "柳宗元",
+      "status": "completed",
+      "file": "data/articles/art_07.json"
+    },
+    {
+      "id": 8,
+      "title": "岳陽樓記",
+      "era": "宋代",
+      "genre": "亭臺樓閣記",
+      "author": "范仲淹",
+      "status": "completed",
+      "file": "data/articles/art_08.json"
+    },
+    {
+      "id": 9,
+      "title": "赤壁賦",
+      "era": "宋代",
+      "genre": "文賦",
+      "author": "蘇軾",
+      "status": "completed",
+      "file": "data/articles/art_09.json"
+    },
+    {
+      "id": 10,
+      "title": "郁離子選",
+      "era": "明代",
+      "genre": "寓言散文",
+      "author": "劉基",
+      "status": "completed",
+      "file": "data/articles/art_10.json"
+    },
+    {
+      "id": 11,
+      "title": "天工開物選",
+      "era": "明代",
+      "genre": "科技典籍文選",
+      "author": "宋應星",
+      "status": "completed",
+      "file": "data/articles/art_11.json"
+    },
+    {
+      "id": 12,
+      "title": "賈探春敏慧興利",
+      "era": "清代",
+      "genre": "章回小說選",
+      "author": "曹雪芹",
+      "status": "completed",
+      "file": "data/articles/art_12.json"
+    },
+    {
+      "id": 13,
+      "title": "臺煤減稅片",
+      "era": "臺灣古典",
+      "genre": "奏摺公文",
+      "author": "沈葆楨",
+      "status": "pending",
+      "file": null
+    },
+    {
+      "id": 14,
+      "title": "清代臺灣鐵路買票收費章程",
+      "era": "臺灣古典",
+      "genre": "章程公文",
+      "author": "臺灣鐵路商務總局",
+      "status": "completed",
+      "file": "data/articles/art_14.json"
+    }
+  ],
+  "completed_count": 13,
+  "total_count": 14,
+  "updated_at": "2026-10-10"
+}

@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>116年統測倒數與14篇核心古文衝刺複習站</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0b0f19;
+            color: #f1f5f9;
+        }
+        .font-serif-tc {
+            font-family: 'Noto Serif TC', serif;
+        }
+        .card {
+            background-color: #131b2e;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .text-gradient-gold {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-sky {
+            background: linear-gradient(135deg, #bae6fd 0%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .ref-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.45rem;
+            height: 1.45rem;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #0f172a;
+            background-color: #fbbf24;
+            border-radius: 9999px;
+            margin: 0 0.2rem;
+            vertical-align: 0.15em;
+            line-height: 1;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-24" x-data="portalApp()" x-init="init()">
+
+    <!-- Header / Navbar -->
+    <header class="border-b border-slate-800 bg-[#0b0f19]/95 py-4 px-4 sticky top-0 z-50 backdrop-blur">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3.5">
+                <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-black text-xl flex items-center justify-center shadow-md">
+                    統
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg sm:text-xl text-slate-100 leading-tight">116 統測古文衝刺站</h1>
+                    <p class="text-xs text-slate-400 hidden sm:block">108 課綱推薦 14 篇核心古典散文自學複習</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <nav class="hidden md:flex items-center space-x-2 text-sm font-medium">
+                    <a href="#countdown-sec" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/80 transition">倒數看板</a>
+                    <a href="#articles-sec" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-amber-400 hover:bg-slate-800/80 transition">14篇目錄</a>
+                    <a href="#article-study" class="px-3 py-1.5 rounded-lg text-amber-300 bg-amber-400/10 border border-amber-400/25 font-bold" x-text="`正在閱讀：${currentArticle.title}`"></a>
+                </nav>
+                <span class="text-sm text-slate-300 font-mono bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800" id="todayText">--</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 pt-8 space-y-10">
+
+        <!-- ======================= 區塊 1: 統測倒數與模考看板 ======================= -->
+        <section id="countdown-sec" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- 統測主倒數 (占 2 欄) -->
+            <div class="md:col-span-2 card rounded-3xl p-6 sm:p-8 border-t-4 border-t-amber-400 relative overflow-hidden flex flex-col justify-between shadow-lg">
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="bg-amber-400/15 text-amber-300 text-sm font-bold px-3.5 py-1.5 rounded-full border border-amber-400/30 flex items-center gap-2">
+                            <i class="fa-solid fa-trophy text-amber-400"></i> 116 統測決戰天數
+                        </span>
+                        <span class="text-sm text-slate-400 font-mono">2027/04/24 (六) ~ 04/25 (日)</span>
+                    </div>
+                </div>
+
+                <!-- 巨型天數看板 -->
+                <div class="my-5 py-3 flex flex-col sm:flex-row items-center justify-between gap-4 border-y border-slate-800">
+                    <div class="flex items-baseline space-x-3">
+                        <span class="text-sm text-slate-400 uppercase tracking-widest font-bold">倒數</span>
+                        <span id="dDays" class="text-7xl sm:text-8xl font-black text-gradient-gold tracking-tight">--</span>
+                        <span class="text-3xl font-bold text-amber-200">天</span>
+                    </div>
+
+                    <!-- 時分秒微型計時 -->
+                    <div class="grid grid-cols-3 gap-2.5 w-full sm:w-auto text-center">
+                        <div class="bg-slate-900/90 px-3.5 py-2.5 rounded-xl border border-slate-800">
+                            <span id="dHours" class="block text-2xl font-black text-slate-100">--</span>
+                            <span class="text-xs text-slate-400">小時</span>
+                        </div>
+                        <div class="bg-slate-900/90 px-3.5 py-2.5 rounded-xl border border-slate-800">
+                            <span id="dMins" class="block text-2xl font-black text-slate-100">--</span>
+                            <span class="text-xs text-slate-400">分鐘</span>
+                        </div>
+                        <div class="bg-slate-900/90 px-3.5 py-2.5 rounded-xl border border-slate-800">
+                            <span id="dSecs" class="block text-2xl font-black text-amber-400">--</span>
+                            <span class="text-xs text-slate-400">秒</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 階段提醒 -->
+                <div class="bg-slate-900/70 rounded-2xl p-4 border border-amber-400/20 flex items-start space-x-3.5">
+                    <div class="w-9 h-9 rounded-xl bg-amber-400/10 text-amber-400 flex-shrink-0 flex items-center justify-center text-base font-bold">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs font-bold text-amber-300">備考心法叮嚀</div>
+                        <p id="stageBlessing" class="text-sm text-slate-300 mt-1 leading-relaxed">載入中...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 近期模考倒數 (占 1 欄) -->
+            <div class="card rounded-3xl p-6 sm:p-7 border-t-4 border-t-sky-400 flex flex-col justify-between relative overflow-hidden shadow-lg">
+                <div>
+                    <span class="bg-sky-400/15 text-sky-300 text-xs font-bold px-3 py-1 rounded-full border border-sky-400/30 flex items-center gap-1.5 inline-flex">
+                        <i class="fa-solid fa-bullseye text-sky-400"></i> 近期模擬考
+                    </span>
+                    <h3 id="mockTitle" class="text-xl font-bold text-slate-100 mt-3">載入中...</h3>
+                    <p id="mockDate" class="text-sm text-slate-400 mt-1">--</p>
+                </div>
+
+                <!-- 模考天數 -->
+                <div class="bg-slate-900/90 p-5 rounded-2xl text-center border border-slate-800 my-4">
+                    <div class="text-xs text-slate-400 mb-1 font-medium">距離考試剩餘</div>
+                    <div class="flex items-baseline justify-center space-x-1.5">
+                        <span id="mockDays" class="text-6xl font-black text-gradient-sky tracking-tight">--</span>
+                        <span class="text-lg font-bold text-sky-200">天</span>
+                    </div>
+                </div>
+
+                <p id="mockRange" class="text-xs sm:text-sm text-slate-300 truncate font-medium">範圍：--</p>
+            </div>
+        </section>
+
+        <!-- ======================= 區塊 2: 14篇核心古文檢核目錄 ======================= -->
+        <section id="articles-sec" class="card rounded-3xl p-6 sm:p-8 space-y-5 shadow-md">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-800 pb-5">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-100 flex items-center gap-2.5">
+                        <i class="fa-solid fa-list-check text-amber-400"></i>
+                        14 篇核心古文複習檢核目錄
+                    </h3>
+                    <p class="text-sm text-slate-400 mt-1">統測國文必考基本盤，點選方格標記複習進度，點選篇名切換閱讀</p>
+                </div>
+
+                <!-- 進度條 -->
+                <div class="w-full sm:w-60 bg-slate-900 p-3 rounded-2xl border border-slate-800">
+                    <div class="flex justify-between text-xs font-bold mb-1.5">
+                        <span class="text-slate-400">已掌握篇目</span>
+                        <span class="text-amber-400 font-mono text-sm" x-text="`${checkedList.length}/14 (${Math.round((checkedList.length / 14) * 100)}%)`"></span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-amber-400 h-full transition-all duration-300" :style="`width: ${(checkedList.length / 14) * 100}%`"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 14 篇網格清單 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                <template x-for="art in articlesManifest" :key="art.id">
+                    <div class="p-3 rounded-2xl border flex items-center justify-between transition cursor-pointer"
+                         :class="{
+                             'border-amber-400 bg-amber-400/15 shadow-sm': currentArtId === art.id,
+                             'bg-indigo-950/40 border-indigo-500/40 text-indigo-200': checkedList.includes(art.id) && currentArtId !== art.id,
+                             'bg-slate-900/60 border-slate-800 text-slate-300 hover:border-slate-700': !checkedList.includes(art.id) && currentArtId !== art.id
+                         }"
+                         @click="loadArticle(art.id)">
+                        <div class="flex items-center space-x-2.5 truncate">
+                            <div class="w-5 h-5 rounded-md flex items-center justify-center text-xs cursor-pointer transition"
+                                 :class="checkedList.includes(art.id) ? 'bg-amber-400 text-slate-950 font-black' : 'border border-slate-600 bg-slate-800'"
+                                 @click.stop="toggleCheck(art.id)">
+                                <span x-show="checkedList.includes(art.id)">✓</span>
+                            </div>
+                            <span class="text-sm font-medium truncate"
+                                  :class="checkedList.includes(art.id) ? 'line-through text-slate-500' : 'text-slate-100'"
+                                  x-text="`${art.id}. ${art.title}`"></span>
+                        </div>
+                        <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400" x-text="art.era"></span>
+                    </div>
+                </template>
+            </div>
+        </section>
+
+        <!-- ======================= 區塊 3: 單篇精讀專區 ======================= -->
+        <section id="article-study" class="space-y-6 pt-2" x-show="currentArticle">
+            <!-- 篇章橫幅 -->
+            <div class="card rounded-3xl p-6 sm:p-8 border border-amber-400/25 bg-gradient-to-br from-[#131b2e] to-[#1c2438] shadow-md">
+                <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                    <span class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-400 text-slate-950" x-text="`推薦第 ${currentArticle.id} 篇`"></span>
+                    <span class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700" x-text="`文類：${currentArticle.genre}`"></span>
+                    <span class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700" x-text="`朝代：${currentArticle.era}`"></span>
+                    <span class="px-3 py-1 rounded-lg text-xs font-medium bg-amber-400/10 text-amber-300 border border-amber-400/20" x-text="`作者：${currentArticle.author}`"></span>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-50 font-serif-tc tracking-wide" x-text="`〈${currentArticle.title}〉全文考點與注釋語譯對照`"></h2>
+                <p class="text-sm sm:text-base text-slate-300 mt-2.5 leading-relaxed" x-text="currentArticle.intro.motivation"></p>
+                
+                <!-- 頁籤按鈕 -->
+                <div class="flex flex-wrap gap-2.5 mt-6 pt-5 border-t border-slate-800 text-sm">
+                    <button @click="subTab = 'texts'" :class="subTab === 'texts' ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                        <i class="fa-solid fa-align-left"></i> 課文・數字注釋・語譯 (精讀)
+                    </button>
+                    <button @click="subTab = 'intro'" :class="subTab === 'intro' ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                        <i class="fa-solid fa-book-open"></i> 題解背景與作者考點
+                    </button>
+                    <button @click="subTab = 'points'" :class="subTab === 'points' ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                        <i class="fa-solid fa-spell-check"></i> 字形音義・修辭・語法卡
+                    </button>
+                    <button @click="subTab = 'quiz'" :class="subTab === 'quiz' ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'" class="px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square"></i> 統測歷屆實戰測驗 (10題)
+                    </button>
+                </div>
+            </div>
+
+            <!-- 子分頁 1: 課文・數字注釋・語譯對照 -->
+            <div x-show="subTab === 'texts'" class="space-y-6">
+                <template x-for="(sec, idx) in currentArticle.paragraphs" :key="idx">
+                    <div class="card rounded-3xl p-6 sm:p-7 border-slate-800 space-y-4 shadow-sm">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <span class="text-base sm:text-lg font-bold text-amber-400 flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center text-sm font-black" x-text="idx + 1"></span>
+                                <span x-text="sec.title"></span>
+                            </span>
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-400 font-medium" x-text="sec.type"></span>
+                        </div>
+
+                        <!-- 課文本文 (大字體，高清晰、低炫光) -->
+                        <div class="text-xl sm:text-2xl font-serif-tc text-slate-100 leading-loose tracking-wide bg-slate-950/70 p-5 sm:p-6 rounded-2xl border border-slate-800/80" x-html="sec.textWithMarks"></div>
+
+                        <!-- 數字注釋列表 -->
+                        <div class="bg-slate-900/90 rounded-2xl p-4 sm:p-5 border border-slate-800 space-y-2.5">
+                            <span class="font-bold text-amber-300 block text-sm sm:text-base mb-1">
+                                <i class="fa-solid fa-book-bookmark mr-1.5 text-amber-400"></i> 重點字詞注釋解析：
+                            </span>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-base text-slate-200">
+                                <template x-for="item in sec.notesList" :key="item.num">
+                                    <div class="flex items-start gap-2 leading-relaxed">
+                                        <span class="w-5 h-5 rounded-full bg-amber-400 text-slate-950 text-xs font-black flex items-center justify-center flex-shrink-0 mt-1" x-text="item.num"></span>
+                                        <div>
+                                            <strong class="text-amber-200 mr-1" x-text="item.word + '：'"></strong>
+                                            <span class="text-slate-300" x-html="item.def"></span>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- 白話語譯 -->
+                        <div x-data="{ openTrans: true }" class="pt-1">
+                            <button @click="openTrans = !openTrans" class="text-slate-300 hover:text-white flex items-center gap-2 font-bold transition text-sm sm:text-base py-1">
+                                <i class="fa-solid fa-language text-sky-400 text-lg"></i>
+                                <span>白話語譯</span>
+                                <i class="fa-solid fa-chevron-down text-xs transition-transform" :class="openTrans ? 'rotate-180' : ''"></i>
+                            </button>
+                            <p x-show="openTrans" class="text-base sm:text-lg text-slate-300 leading-relaxed bg-slate-900/50 p-4 sm:p-5 rounded-xl border border-slate-800/60 mt-2" x-text="sec.translation"></p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- 子分頁 2: 題解與作者考點 -->
+            <div x-show="subTab === 'intro'" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- 題解 -->
+                <div class="card rounded-3xl p-6 sm:p-7 border-slate-800 space-y-4 shadow-sm">
+                    <div class="flex items-center space-x-2.5 text-amber-400 text-lg font-bold border-b border-slate-800 pb-3">
+                        <i class="fa-solid fa-scroll"></i>
+                        <span>題解與文體脈絡</span>
+                    </div>
+                    <div class="text-base text-slate-300 space-y-3.5 leading-relaxed">
+                        <div>
+                            <strong class="text-amber-300">● 出處：</strong>
+                            <span x-text="currentArticle.intro.source"></span>
+                        </div>
+                        <div>
+                            <strong class="text-amber-300">● 文體：</strong>
+                            <span x-text="currentArticle.intro.genre_desc"></span>
+                        </div>
+                        <div>
+                            <strong class="text-amber-300">● 寫作背景：</strong>
+                            <ul class="list-disc list-inside mt-1.5 text-slate-300 space-y-1.5 pl-1">
+                                <template x-for="bg in currentArticle.intro.background" :key="bg">
+                                    <li x-text="bg"></li>
+                                </template>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong class="text-amber-300">● 寫作動機：</strong>
+                            <span x-text="currentArticle.intro.motivation"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作者 -->
+                <div class="card rounded-3xl p-6 sm:p-7 border-slate-800 space-y-4 shadow-sm">
+                    <div class="flex items-center space-x-2.5 text-sky-400 text-lg font-bold border-b border-slate-800 pb-3">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                        <span x-text="`作者：${currentArticle.author} 統測必背精要`"></span>
+                    </div>
+                    <div class="text-base text-slate-300 space-y-3.5 leading-relaxed">
+                        <div>
+                            <strong class="text-sky-300">● 姓名稱號：</strong>
+                            <span x-text="currentArticle.author_info.name_relation"></span>
+                        </div>
+                        <div>
+                            <strong class="text-sky-300">● 稱號與郡望：</strong>
+                            <span x-text="currentArticle.author_info.titles"></span>
+                        </div>
+                        <div>
+                            <strong class="text-sky-300">● 文學成就：</strong>
+                            <span x-text="currentArticle.author_info.achievement"></span>
+                        </div>
+                        <div>
+                            <strong class="text-sky-300">● 重要事蹟：</strong>
+                            <span x-text="currentArticle.author_info.events"></span>
+                        </div>
+                        <div>
+                            <strong class="text-sky-300">● 歷屆高頻對聯與名句：</strong>
+                            <div class="text-amber-200 font-mono bg-slate-900/90 p-3 rounded-xl border border-slate-800 mt-1.5 space-y-1">
+                                <template x-for="c in currentArticle.author_info.couplets" :key="c">
+                                    <div x-text="`• ${c}`"></div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 子分頁 3: 字形音義・修辭・語法卡 -->
+            <div x-show="subTab === 'points'" class="space-y-6">
+                <!-- 區塊 1: 重要字形音義全面辨析 -->
+                <div class="card rounded-3xl p-6 sm:p-7 border-slate-800 space-y-5 shadow-sm">
+                    <h4 class="text-lg font-bold text-amber-300 flex items-center gap-2 border-b border-slate-800 pb-3">
+                        <i class="fa-solid fa-spell-check text-amber-400"></i>
+                        統測核心字形、字音、字義大彙整
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm sm:text-base">
+                        <template x-for="block in currentArticle.grammar_points.word_analysis" :key="block.category">
+                            <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-2">
+                                <span class="font-bold text-amber-400 block border-b border-slate-800 pb-1" x-text="`★ ${block.category}`"></span>
+                                <ul class="space-y-1.5 text-slate-300">
+                                    <template x-for="item in block.items" :key="item">
+                                        <li x-html="item"></li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- 區塊 2: 核心修辭小教室 -->
+                <div class="card rounded-3xl p-6 sm:p-7 border-slate-800 space-y-5 shadow-sm">
+                    <h4 class="text-lg font-bold text-sky-300 flex items-center gap-2 border-b border-slate-800 pb-3">
+                        <i class="fa-solid fa-wand-magic-sparkles text-sky-400"></i>
+                        統測核心修辭手法全解析
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm sm:text-base">
+                        <template x-for="r in currentArticle.grammar_points.rhetoric" :key="r.name">
+                            <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-2">
+                                <span class="font-bold text-sky-300 block" x-text="`★ ${r.name}`"></span>
+                                <p class="text-slate-300 leading-relaxed" x-html="r.desc"></p>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- 區塊 3: 文言連詞與數字虛實 -->
+                <div class="card rounded-3xl p-6 sm:p-7 border-slate-800 space-y-4 shadow-sm">
+                    <h4 class="text-lg font-bold text-emerald-300 flex items-center gap-2 border-b border-slate-800 pb-3">
+                        <i class="fa-solid fa-code-compare text-emerald-400"></i>
+                        統測常考句法連詞與數字虛實
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm sm:text-base">
+                        <template x-for="s in currentArticle.grammar_points.syntax_and_numbers" :key="s.category">
+                            <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 space-y-2">
+                                <strong class="text-amber-300 block" x-text="`★ ${s.category}`"></strong>
+                                <ul class="list-disc list-inside space-y-1 text-slate-300">
+                                    <template x-for="it in s.items" :key="it">
+                                        <li x-html="it"></li>
+                                    </template>
+                                </ul>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 子分頁 4: 統測歷屆測驗 (10 題互動版) -->
+            <div x-show="subTab === 'quiz'" class="card rounded-3xl p-6 sm:p-8 border-slate-800 space-y-7 shadow-sm">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-800 pb-5">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-100 flex items-center gap-2.5">
+                            <i class="fa-solid fa-list-ol text-amber-400"></i>
+                            <span x-text="`〈${currentArticle.title}〉統測歷屆真題與核心自測 (10題)`"></span>
+                        </h3>
+                        <p class="text-sm text-slate-400 mt-1">選取答案後點擊提交，系統將立即結算得分並展開逐題完整解析</p>
+                    </div>
+
+                    <!-- 計分看板 -->
+                    <div x-show="submitted" class="flex items-center space-x-3 bg-slate-900 px-5 py-2.5 rounded-2xl border border-amber-400/30">
+                        <div class="text-sm text-slate-300 font-medium">測驗成績：</div>
+                        <div class="text-2xl font-black text-amber-400 font-mono" x-text="`${score} 分`"></div>
+                    </div>
+                </div>
+
+                <!-- 試題清單 -->
+                <div class="space-y-7">
+                    <template x-for="(q, qIndex) in currentArticle.quiz" :key="q.id">
+                        <div class="p-5 sm:p-6 rounded-2xl border space-y-4 transition"
+                             :class="{
+                                 'border-slate-800 bg-slate-900/60': !submitted,
+                                 'border-emerald-500/50 bg-emerald-950/20': submitted && userAnswers[qIndex] === q.ans,
+                                 'border-rose-500/50 bg-rose-950/20': submitted && userAnswers[qIndex] !== q.ans
+                             }">
+                            <div class="text-base sm:text-lg font-bold text-slate-100 leading-relaxed">
+                                <span class="text-amber-400 mr-1.5" x-text="`${q.id}.`"></span>
+                                <span class="px-2 py-0.5 rounded text-xs bg-slate-800 text-slate-300 border border-slate-700 mr-2" x-text="q.tag"></span>
+                                <span x-html="q.stem"></span>
+                            </div>
+
+                            <!-- 選項 -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                                <template x-for="(opt, optKey) in q.options" :key="optKey">
+                                    <label class="flex items-center space-x-3 p-3 rounded-xl cursor-pointer border transition text-sm sm:text-base"
+                                           :class="{
+                                               'border-slate-800 bg-slate-900 hover:border-slate-700 text-slate-200': userAnswers[qIndex] !== optKey && !submitted,
+                                               'border-amber-400/90 bg-amber-400/15 text-amber-200 font-bold': userAnswers[qIndex] === optKey && !submitted,
+                                               'border-emerald-500 bg-emerald-500/25 text-emerald-200 font-bold': submitted && q.ans === optKey,
+                                               'border-rose-500 bg-rose-500/25 text-rose-200': submitted && userAnswers[qIndex] === optKey && q.ans !== optKey,
+                                               'opacity-60': submitted && q.ans !== optKey && userAnswers[qIndex] !== optKey
+                                           }">
+                                        <input type="radio" :name="`q_${q.id}`" :value="optKey" x-model="userAnswers[qIndex]" :disabled="submitted" class="hidden">
+                                        <span class="w-6 h-6 rounded-full border flex items-center justify-center font-bold text-xs flex-shrink-0"
+                                              :class="userAnswers[qIndex] === optKey ? 'bg-amber-400 text-slate-950 border-amber-400' : 'border-slate-600 text-slate-400'"
+                                              x-text="optKey"></span>
+                                        <span class="flex-1" x-text="opt"></span>
+                                    </label>
+                                </template>
+                            </div>
+
+                            <!-- 解析 -->
+                            <div x-show="submitted" class="mt-4 p-4 rounded-xl bg-slate-950/90 border border-slate-800 text-sm sm:text-base space-y-1.5">
+                                <div class="font-bold flex items-center gap-2" :class="userAnswers[qIndex] === q.ans ? 'text-emerald-400' : 'text-rose-400'">
+                                    <i class="fa-solid" :class="userAnswers[qIndex] === q.ans ? 'fa-check' : 'fa-xmark'"></i>
+                                    <span x-text="userAnswers[qIndex] === q.ans ? '回答正確！' : `正確答案為 (${q.ans})`"></span>
+                                </div>
+                                <p class="text-slate-300 leading-relaxed" x-html="q.explanation"></p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- 提交/重置按鈕 -->
+                <div class="flex justify-center pt-4">
+                    <button x-show="!submitted" @click="submitQuiz()" class="px-10 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base shadow-lg transition">
+                        提交測驗並計算成績
+                    </button>
+                    <button x-show="submitted" @click="resetQuiz()" class="px-10 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-base border border-slate-700 transition">
+                        重新測驗一次
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= 區塊 4: 模擬考時程表 ======================= -->
+        <section class="card rounded-3xl p-6 sm:p-8 space-y-4 shadow-md">
+            <h3 class="text-xl font-bold text-slate-100 flex items-center gap-2.5">
+                <i class="fa-regular fa-calendar-check text-indigo-400"></i>
+                116 統測模擬考重要日程
+            </h3>
+            <div id="timelineList" class="space-y-2.5 text-sm sm:text-base">
+                <!-- 由 JavaScript 動態生成 -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-16 text-center text-sm text-slate-500 border-t border-slate-800/80 pt-8">
+        116 統測古文衝刺複習站・祝福學子金榜題名
+    </footer>
+
+    <!-- 腳本區 -->
+    <script>
+        const EXAM_DATE = new Date("2027-04-24T08:00:00");
+
+        const MOCK_EXAMS = [
+            { name: "第一次模擬考 (一模)", date: "2026-10-19", range: "第1~2冊基礎", tip: "【扎根期】精讀高一二核心課文與14篇古文，熟記成語與字義，沉住氣就是勝者！" },
+            { name: "第二次模擬考 (二模)", date: "2026-12-15", range: "第1~4冊進階", tip: "【進階期】加強白話文長篇速讀與寫作練習，定時練筆累積高分素材！" },
+            { name: "第三次模擬考 (三模)", date: "2027-02-22", range: "第1~5冊 / 全範圍一輪", tip: "【整合期】全面歸納錯題本與文化常識筆記，堅持到底，關關難過關關過！" },
+            { name: "第四次模擬考 (四模)", date: "2027-03-16", range: "全範圍總複習", tip: "【衝刺期】練熟 5~10 年統測歷屆試題，精準控管答題速度與寫作時間！" },
+            { name: "第五次模擬考 (五模)", date: "2027-04-01", range: "全範圍仿真模考", tip: "【仿真期】發揮平時最佳實力，檢視劃卡習慣與答題節奏，建立強大自信！" },
+            { name: "116 統測正式考試", date: "2027-04-24", range: "全範圍", tip: "【決戰期】回歸核心14篇古文與錯題本，調整作息，自信上場，預祝金榜題名！" }
+        ];
+
+        // 預設內建《師說》標準資料庫 (即使離線或無後端也能完整運行)
+        const DEFAULT_SHI_SHUO_DATA = {
+            id: 5,
+            title: "師說",
+            era: "唐代",
+            genre: "論辨類散文（說）",
+            author: "韓愈",
+            intro: {
+                source: "選自《昌黎先生集》",
+                genre_desc: "古代議論文體「說」。「說者，釋也，述也，解釋義理而以己意述之也。」重在闡明事理。篇末雖云「作師說以貽之」，但李蟠無出遠門遠行之實，本質屬論辨文，不宜列為贈序。",
+                background: [
+                    "進士科取士：以詩賦創作為主，自學成材，造成士人恥於拜師。",
+                    "門蔭特權壟斷：魏晉以來高門大族自恃出身即得官職，看不起拜師向學之人。"
+                ],
+                motivation: "韓愈見師道衰微，不顧流俗抗顏為師；藉十七歲李蟠好古文、通六藝、請學於余的契機，作此篇以重振尊師重道之風尚。"
+            },
+            author_info: {
+                name_relation: "韓愈，字退之。名與字為反義相對（愈為勝過，退為退縮謙遜）。",
+                titles: "世稱韓昌黎（昌黎為其「郡望」，標示名門望族，非其出生地）、晚年任吏部侍郎稱韓吏部，宋代追封諡號「文」故稱韓文公。",
+                achievement: "列為唐宋八大家之首。主張「文以載道」、「詞必己出」、「務去陳言」、「文從字順」，力倡先秦兩漢質樸散文，反對駢體浮華風氣。",
+                events: "上〈諫迎佛骨表〉怒犯龍顏被貶為潮州刺史。在潮州政績卓越：釋放奴婢、興辦學校、驅除鱷魚。",
+                couplets: [
+                    "慷慨千金酬一飯（韓信），從容一表冠八家（韓愈）",
+                    "匹夫而為百世師，一言而為天下法（蘇軾評贊）",
+                    "文起八代之衰，道濟天下之溺（蘇軾評贊）"
+                ]
+            },
+            paragraphs: [
+                {
+                    title: "第一段：破題立論（從師問學之必要）",
+                    type: "正面立論",
+                    textWithMarks: "古之<span class='ref-mark'>1</span>學者必有師。師者，<span class='ref-mark'>2</span>所以傳道、<span class='ref-mark'>3</span>受業、解惑也。人非生而知之者，<span class='ref-mark'>4</span>孰能無惑？惑<span class='ref-mark'>5</span>而不從師，<span class='ref-mark'>6</span>其為惑也，終不解矣。",
+                    notesList: [
+                        { num: "1", word: "學者", def: "求學的人。古今義不同。" },
+                        { num: "2", word: "所以", def: "用來……的憑藉。" },
+                        { num: "3", word: "受業", def: "講授學業。「受」通「授」。" },
+                        { num: "4", word: "孰", def: "誰。" },
+                        { num: "5", word: "而", def: "連詞，相當於「卻」，表示語意轉折。" },
+                        { num: "6", word: "其", def: "代名詞，指那些成為疑難的問題。" }
+                    ],
+                    translation: "古代求學的人一定有老師。老師，是用來傳授道理、教授學業、解答疑惑的人。人並不是一生下來就懂得道理的，誰能沒有疑惑呢？有了疑惑卻不向老師請教，那些成為疑難的問題，終究無法解開了。"
+                },
+                {
+                    title: "第二段：擇師標準（道之所存，師之所存）",
+                    type: "正面申述",
+                    textWithMarks: "生乎吾前，其<span class='ref-mark'>1</span>聞道也，固先乎吾，吾從而<span class='ref-mark'>2</span>師之；生乎吾後，其聞道也，亦先乎吾，吾從而師之。吾師道也，<span class='ref-mark'>3</span>夫庸知其年之先後生於吾乎？是故<span class='ref-mark'>4</span>無貴無賤，無長無少，道之所存，師之所存也。",
+                    notesList: [
+                        { num: "1", word: "聞", def: "懂得、領會道理。" },
+                        { num: "2", word: "師之", def: "向他學習。「師」此處轉作動詞使用。" },
+                        { num: "3", word: "夫庸知", def: "何必知道呢。「夫」發語詞，「庸」豈、何必。" },
+                        { num: "4", word: "無", def: "不論、不管。" }
+                    ],
+                    translation: "出生在我之前的人，他懂得道理本來就比我早，我便跟隨他並向他學習；出生在我之後的人，如果他懂得道理也比我早，我也跟隨他並向他學習。我學習的是道理，何必去管他的年紀比我大還是比我小呢？因此不論身分貴賤、不論年紀長幼，道理存在的地方，就是老師所在的地方。"
+                },
+                {
+                    title: "第三段：反面論證①——古聖今愚縱向對比",
+                    type: "反面批判",
+                    textWithMarks: "嗟乎！<span class='ref-mark'>1</span>師道之不傳也久矣！欲人之無惑也難矣！古之聖人，其<span class='ref-mark'>2</span>出人也遠矣，猶且從師而問焉；今之眾人，其下聖人也亦遠矣，而<span class='ref-mark'>3</span>恥學於師。是故聖益聖，愚益愚。聖人之所以為聖，愚人之所以為愚，<span class='ref-mark'>4</span>其皆出於此乎？",
+                    notesList: [
+                        { num: "1", word: "師道", def: "從師問學的傳統風尚。「師」為形容詞。" },
+                        { num: "2", word: "出人", def: "超越常人。「出」，超越（統測高頻題）。" },
+                        { num: "3", word: "恥", def: "以……為恥。「恥」為意動用法。" },
+                        { num: "4", word: "其", def: "副詞，大概，表示推測語氣。" }
+                    ],
+                    translation: "唉！從師問學的傳統失傳已經很久了！想要人們沒有疑惑實在太難了！古代的聖人，他們的才智超越常人非常之多，尚且跟從老師請教；現在的一般人，他們的才智遠不如聖人，卻以拜師求教為恥。所以聖人更加聖明，愚人更加愚蠢。聖人之所以成為聖人，愚人之所以成為愚人，大概都是出於這個原因吧！"
+                },
+                {
+                    title: "第四段：反面論證②——世代對比（小學大遺）",
+                    type: "反面批判",
+                    textWithMarks: "愛其子，擇師而教之，於其身也，<span class='ref-mark'>1</span>則恥師焉，惑矣！彼童子之師，授之書而習其<span class='ref-mark'>2</span>句讀者也，非吾所謂傳其道、解其惑者也。句讀之不知，惑之不解，或師焉，<span class='ref-mark'>3</span>或不焉，<span class='ref-mark'>4</span>小學而大遺，吾未見其明也。",
+                    notesList: [
+                        { num: "1", word: "則", def: "連詞，相當於「卻」，表示語意轉折。" },
+                        { num: "2", word: "句讀", def: "文章停頓斷句。讀音「逗」，語意未完暫停處。" },
+                        { num: "3", word: "或不焉", def: "「不」通「否」，不從師之意。" },
+                        { num: "4", word: "小學大遺", def: "學了句讀小知識，卻遺漏了人生大道理。此句包含錯綜修辭（交蹉語次）。" }
+                    ],
+                    translation: "士大夫疼愛自己的孩子，替孩子挑選老師來教導他；對於他自己本身，卻以拜師為恥，真是糊塗啊！那些教導孩童的啟蒙老師，只是教孩子誦讀詩書、學習句讀斷句的人，並不是我所說傳授根本道理、解答疑難問題的老師。不知句讀的小問題會請教老師，無法解答人生大困惑卻不願向老師請教；學習了小的知識卻遺棄了大的道理，我看不出他們明智在哪裡！"
+                },
+                {
+                    title: "第五段：反面論證③——士大夫與百工橫向對比",
+                    type: "反面批判",
+                    textWithMarks: "巫、醫、樂師、百工之人，<span class='ref-mark'>1</span>不恥相師。士大夫之族，曰師、曰弟子云者，則群聚而笑之。問之，則曰：「彼與彼年相若也，道相似也。」<span class='ref-mark'>2</span>位卑則足羞，官盛則近諛。嗚呼！師道之不復可知矣！巫、醫、樂師、百工之人，君子<span class='ref-mark'>3</span>不齒，今其智<span class='ref-mark'>4</span>乃反不能及，其可怪也歟！",
+                    notesList: [
+                        { num: "1", word: "不恥相師", def: "不以互相請教學習為可恥。" },
+                        { num: "2", word: "足羞 / 近諛", def: "足，非常；近諛，近於諂媚討好。" },
+                        { num: "3", word: "不齒", def: "不屑與之並列。齒，並列、提及。" },
+                        { num: "4", word: "乃", def: "竟然。" }
+                    ],
+                    translation: "巫師、樂師以及各類工匠，不以互相學習為恥。士大夫這類自命高貴的人，一聽到有人稱呼老師、弟子，就聚在一起嘲笑。問他們為什麼嘲笑，他們就說：「他和他年紀差不多，道德學問也差不多。」向地位低的人請教就覺得極其羞恥，向官位高的人求教就覺得是阿諛諂媚。唉！從師問學的傳統不能恢復，可想而知了！各行百工匠人，士大夫不屑與他們並列，如今士大夫的智慧竟然反而比不上他們，這真是太奇怪了！"
+                },
+                {
+                    title: "第六段：正面引證——孔子無常師（術業專攻）",
+                    type: "正面舉證",
+                    textWithMarks: "聖人<span class='ref-mark'>1</span>無常師：孔子師郯子、萇弘、師襄、老聃。郯子之徒，其賢不及孔子。孔子曰：「<span class='ref-mark'>2</span>三人行，則必有我師。」是故弟子不必不如師，師不必賢於弟子。<span class='ref-mark'>3</span>聞道有先後，術業有專攻，如是而已。",
+                    notesList: [
+                        { num: "1", word: "無常師", def: "沒有固定的老師。" },
+                        { num: "2", word: "三人行", def: "「三」為虛數，泛指多數人。" },
+                        { num: "3", word: "術業專攻", def: "技藝、學問各有專門研究。攻，鑽研。" }
+                    ],
+                    translation: "聖人沒有固定的老師：孔子曾向郯子請教官名、向萇弘請教古樂、向師襄學琴、向老聃請教禮儀。郯子這些人，他們的德行才智都比不上孔子。孔子曾說：「幾個人同行，其中必定有值得我學習的對象。」因此，學生不一定不如老師，老師也不一定比學生高明。只是領會道理有早有晚，技藝學術各有專門研究，如此罷了。"
+                },
+                {
+                    title: "第七段：交代作意——讚許李蟠行古道",
+                    type: "結尾交代",
+                    textWithMarks: "李氏子蟠，年十七，好古文，<span class='ref-mark'>1</span>六藝經傳，皆通習之。<span class='ref-mark'>2</span>不拘於時，請學於余，余<span class='ref-mark'>3</span>嘉其能行古道，作〈師說〉以<span class='ref-mark'>4</span>貽之。",
+                    notesList: [
+                        { num: "1", word: "六藝經傳", def: "六經（詩書禮樂易春秋）及傳注。「六」為實數。" },
+                        { num: "2", word: "不拘於時", def: "不受當時恥於從師的時俗限制。" },
+                        { num: "3", word: "嘉", def: "讚許、嘉獎。" },
+                        { num: "4", word: "貽", def: "贈送。音「宜」。" }
+                    ],
+                    translation: "李家的兒子李蟠，十七歲，愛好先秦兩漢的古文，六經的經文與傳注都通曉熟習。他不被當時恥於從師的時俗所限制，前來向我請教。我讚許他能夠實行古人尊師好學的傳統，因而寫下了這篇〈師說〉贈送給他。"
+                }
+            ],
+            grammar_points: {
+                word_analysis: [
+                    {
+                        category: "「師」字高頻詞性與字義",
+                        items: [
+                            "<strong>[名詞] 老師/學習對象：</strong>古之學者必有「師」／三人行，則必有我「師」",
+                            "<strong>[名詞] 具專門技藝者：</strong>巫、醫、樂「師」、百工之人",
+                            "<strong>[動詞] 學習、向…請教：</strong>吾從而「師」之／孔子「師」郯子",
+                            "<strong>[動詞] 以…為師 (意動)：</strong>於其身也，則恥「師」焉／不恥相「師」",
+                            "<strong>[形容詞] 從師問學的：</strong>「師」道之不傳也久矣"
+                        ]
+                    },
+                    {
+                        category: "「於」字介詞用法",
+                        items: [
+                            "<strong>[向] 趨向對象：</strong>請學「於」余／恥學「於」師",
+                            "<strong>[從、由] 來源：</strong>愚人之所以為愚，其皆出「於」此乎",
+                            "<strong>[對於] 動作對象：</strong>「於」其身也，則恥師焉",
+                            "<strong>[比] 比較：</strong>師不必賢「於」弟子／夫庸知其年之先後生「於」吾乎",
+                            "<strong>[被] 被動：</strong>不拘「於」時（不受時俗所拘束）"
+                        ]
+                    },
+                    {
+                        category: "「其」字與「者」字辨析",
+                        items: [
+                            "<strong>其 [代名詞] 那些：</strong>「其」為惑也，終不解矣",
+                            "<strong>其 [代名詞] 他：</strong>余嘉「其」能行古道",
+                            "<strong>其 [副詞] 大概 (推測)：</strong>「其」皆出於此乎",
+                            "<strong>者 [代稱] 指人或事物：</strong>學「者」、記「者」、作「者」",
+                            "<strong>者 [助詞] 句中停頓：</strong>師「者」，所以傳道、受業、解惑也",
+                            "<strong>者 [助詞] 句末語氣：</strong>蓮，花之君子「者」也"
+                        ]
+                    },
+                    {
+                        category: "形近字與重要字義辨析",
+                        items: [
+                            "<strong>貽／怡／飴：</strong>作〈師說〉以「貽」（贈送）之／「怡」（愉悅）然自得／含「飴」（麥芽糖）弄孫",
+                            "<strong>出：</strong>其「出」人也遠矣（超越）＝無「出」其右",
+                            "<strong>若：</strong>年相「若」也（相近、似）／是非「若」所知也（你）",
+                            "<strong>少：</strong>無長無「少」（年幼）／「少」焉，月出於東山之上（稍、不久）",
+                            "<strong>受／授：</strong>「受」業（通「授」，講授）"
+                        ]
+                    }
+                ],
+                rhetoric: [
+                    {
+                        name: "錯綜修辭（形式參差變化之美）",
+                        desc: "<strong>1. 交蹉語次：</strong>調動語句次序，故意參差安排。<br>• 課文：「句讀之不知，惑之不解，或師焉，或不焉。」➔ 還原：「句讀之不知，或師焉；惑之不解，或不焉。」<br>• 例句：「我們的生長，我們的憂愁；是某某山坡的一棵松樹，是某某城上的一片濃霧。」（馮至）<br><br><strong>2. 抽換詞面：</strong>換用同義或近義詞語。<br>• 例句：滾燙的心，炙熱的眼（「滾燙」／「炙熱」）。"
+                    },
+                    {
+                        name: "意動用法（意謂動詞・轉品）",
+                        desc: "形容詞或名詞活用為動詞，表示主觀上「以……為……」或「認為……是……」。<br>• 今之眾人，其下聖人也亦遠矣，而「恥」學於師（以向老師學習為恥）。<br>• 於其身也，則「恥」師焉（以從師拜學為恥）。<br>• 巫、醫、樂師、百工之人，不「恥」相師（不以互相學習為恥）。<br>• 孔子登東山而「小」魯（以魯國為小）。"
+                    },
+                    {
+                        name: "頂針、回文與設問（激問）",
+                        desc: "• <strong>頂針：</strong>「六藝經傳，皆「通習之」。「通習之」，不拘於時，「請學」於余。」字詞首尾相接。<br>• <strong>回文：</strong>「弟子不必不如師，師不必賢於弟子。」詞序循環往復。<br>• <strong>設問（激問）：</strong>「人非生而知之者，孰能無惑？」／「夫庸知其年之先後生於吾乎？」答案均在反問語氣中。"
+                    },
+                    {
+                        name: "映襯修辭（三層強烈對比）",
+                        desc: "• <strong>縱向對比：</strong>古之聖人（猶且從師） ⟷ 今之眾人（恥學於師）➔ 聖益聖，愚益愚。<br>• <strong>世代對比：</strong>愛其子（擇師而教之） ⟷ 於其身（則恥師焉）➔ 小學而大遺。<br>• <strong>階級對比：</strong>百工之人（不恥相師） ⟷ 士大夫族（群聚而笑之）➔ 智乃反不能及。"
+                    }
+                ],
+                syntax_and_numbers: [
+                    {
+                        category: "「則」的三大用法分類（歷屆真題）",
+                        items: [
+                            "<strong>表條件（就）：</strong>車到時，「則」收票；開車時，「則」發票。",
+                            "<strong>表轉折（卻）：</strong>愛其子，擇師而教之，於其身也「則」恥師焉。",
+                            "<strong>表解釋（是）：</strong>此「則」岳陽樓之大觀也。"
+                        ]
+                    },
+                    {
+                        category: "虛數與實數判讀",
+                        items: [
+                            "<strong>「三」人行，必有我師：</strong>「三」為<strong>虛數</strong>，泛指多數人。",
+                            "<strong>「六」藝經傳，皆通習之：</strong>「六」為<strong>實數</strong>，指《詩》《書》《禮》《樂》《易》《春秋》六種儒家經典。"
+                        ]
+                    }
+                ]
+            },
+            quiz: [
+                {
+                    id: 1,
+                    tag: "107統測真題・連詞",
+                    stem: "若參照「則」字用法：①表條件（就）②表語意轉折（卻）③表解釋（是）。下列甲、乙中的「則」，最適當的歸類是：<br>甲、開車時，則發票；車到時，則收票。<br>乙、一則園子有專定之人修理；二則也不至作踐，白辜負了東西。",
+                    options: {
+                        A: "甲屬於①，乙屬於②",
+                        B: "甲屬於①，乙屬於③",
+                        C: "甲屬於②，乙屬於③",
+                        D: "甲屬於③，乙屬於①"
+                    },
+                    ans: "B",
+                    explanation: "甲句中「開車、車到」是發票、收票的條件，相當於「就」，屬於①；乙句分項說明理由（其一是…其二是…），相當於「是」，屬於③。"
+                },
+                {
+                    id: 2,
+                    tag: "107統測真題・字義",
+                    stem: "下列文句中的「出」，何者與「無出其右」的「出」意義最接近？",
+                    options: {
+                        A: "日「出」而林霏開",
+                        B: "長鋏歸來乎！「出」無車",
+                        C: "匣而埋諸土，期年「出」之",
+                        D: "古之聖人，其「出」人也遠矣"
+                    },
+                    ans: "D",
+                    explanation: "題幹「無出其右」的「出」為「超越」之意。A.顯露；B.出門；C.取出；D.超越，與題幹相同。"
+                },
+                {
+                    id: 3,
+                    tag: "107統測真題・數字虛實",
+                    stem: "下列文句「」內的數字，何者可理解為「虛指」？",
+                    options: {
+                        A: "「三」人行，必有我師焉",
+                        B: "「四」維不張，國乃滅亡",
+                        C: "「五」帝三王之所以無敵",
+                        D: "「六」藝經傳，皆通習之"
+                    },
+                    ans: "A",
+                    explanation: "A.「三」人行為虛數，泛指多數人；B.「四」維為實數（禮義廉恥）；C.「五」帝為實數（黃帝、顓頊、帝嚳、堯、舜）；D.「六」藝指六經（詩書禮樂易春秋），為實數。"
+                },
+                {
+                    id: 4,
+                    tag: "統測考點・詞義成語",
+                    stem: "下列各文句「」中的成語皆與學習態度相關，何者運用最恰當？",
+                    options: {
+                        A: "他經過多年「不求甚解」、勤奮苦讀後，終於考取榜首",
+                        B: "韓愈有感於師道衰微，因此「移樽就教」，藉李蟠問學之機提振師道",
+                        C: "士大夫自恃高貴，故人人「師心自用」，恥於從師問學",
+                        D: "知名主廚當學徒時經常「不恥下問」請教前輩，進步神速"
+                    },
+                    ans: "C",
+                    explanation: "A.「不求甚解」指學習不求深入，不合語境；B.「移樽就教」指親自向人求教，韓愈在此是抗顏為師；C.「師心自用」形容剛愎任性，自以為是，恰當；D.「不恥下問」指不以向身分低或學問淺者請教為恥，前輩不可用不恥下問。"
+                },
+                {
+                    id: 5,
+                    tag: "統測考點・修辭辨析",
+                    stem: "韓愈將原本整齊的「句讀之不知，或師焉；惑之不解，或不焉」安排為「句讀之不知，惑之不解，或師焉，或不焉」，屬於修辭中的「交蹉語次（錯綜）」。下列何者亦使用相同技巧？",
+                    options: {
+                        A: "再靠近一點點，就讓你牽手；再勇敢一點點，我就跟你走",
+                        B: "送你破黑膠，廉價發出歌聲依稀；送你破燈泡，便宜地照亮你天地",
+                        C: "我們的生長，我們的憂愁；是某某山坡的一棵松樹，是某某城上的一片濃霧",
+                        D: "山很慢，風很慢，雲柔軟操很慢，啄木鳥打字很慢"
+                    },
+                    ans: "C",
+                    explanation: "C.出自馮至詩，原意為「我們的生長，是某某山坡的一棵松樹；我們的憂愁，是某某城上的一片濃霧」，故意交錯語序，為典型的「交蹉語次」。"
+                },
+                {
+                    id: 6,
+                    tag: "106統測真題・對聯常識",
+                    stem: "「慷慨千金酬一飯，從容一表冠八家」此對聯前後兩句分述該姓氏名人各一位，所詠之人依序應為：",
+                    options: {
+                        A: "韓信／韓非",
+                        B: "韓愈／韓信",
+                        C: "韓信／韓愈",
+                        D: "韓信／韓湘子"
+                    },
+                    ans: "C",
+                    explanation: "前句「千金酬一飯」指一飯千金的淮陰侯韓信；後句「一表冠八家」指寫下〈諫迎佛骨表〉、位列唐宋八大家之首的韓愈。"
+                },
+                {
+                    id: 7,
+                    tag: "統測考點・一字多義",
+                    stem: "下列各組「」中的「師」字，何者詞性「前後相同」？",
+                    options: {
+                        A: "古之學者必有「師」／吾從而「師」之",
+                        B: "「師」道之不傳也久矣／於其身也，則恥「師」焉",
+                        C: "巫、醫、樂「師」／孔子「師」郯子",
+                        D: "三人行，則必有我「師」／彼童子之「師」"
+                    },
+                    ans: "D",
+                    explanation: "A.名詞（老師）／動詞（向他學習）；B.形容詞（從師的）／動詞（以…為師）；C.名詞（樂師）／動詞（向…學習）；D.兩者皆為名詞（老師/榜樣）。"
+                },
+                {
+                    id: 8,
+                    tag: "104統測真題・論點論據",
+                    stem: "「論點」為作者主張，「論據」為證明之事實。下列〈師說〉中的論點與論據搭配，何者正確？",
+                    options: {
+                        A: "論點：古之學者必有師 ➔ 論據：位卑則足羞，官盛則近諛",
+                        B: "論點：小學而大遺 ➔ 論據：師者，所以傳道受業解惑也",
+                        C: "論點：聖人無常師 ➔ 論據：孔子師郯子、萇弘、師襄、老聃",
+                        D: "論點：聞道有先後 ➔ 論據：李氏子蟠，年十七，好古文"
+                    },
+                    ans: "C",
+                    explanation: "韓愈提出「聖人無常師」的主張時，正是舉出孔子曾向郯子、萇弘、師襄、老聃求教的歷史事實作為論據。"
+                },
+                {
+                    id: 9,
+                    tag: "101統測真題・句法連詞",
+                    stem: "「惑『而』不從師，其為惑也終不解矣」之「而」字表轉折關係（相當於『卻』）。下列何者用法相同？",
+                    options: {
+                        A: "提刀「而」立，為之四顧",
+                        B: "感極「而」悲者矣",
+                        C: "郁離子之市，見壞宅「而」哭之慟",
+                        D: "視「而」不見，聽「而」不聞"
+                    },
+                    ans: "D",
+                    explanation: "「視而不見」意為雖然看著「卻」沒看見，與「惑而不從師」同表轉折（卻）。A.表並列；B.C.表承接因果。"
+                },
+                {
+                    id: 10,
+                    tag: "統測考點・篇章主旨",
+                    stem: "韓愈在文末特別嘉許李蟠「能行古道」，其「古道」具體所指為何？",
+                    options: {
+                        A: "尊崇儒道，排拒佛老思想之傳統",
+                        B: "古人虛心從師問學、不恥相師之風尚",
+                        C: "先秦兩漢樸實無華之散文寫作風格",
+                        D: "嚴格遵守長幼尊卑之禮教法度"
+                    },
+                    ans: "B",
+                    explanation: "全文開頭以「古之學者必有師」立論，結尾嘉許李蟠能「行古道」，正指古人虛心尊師重道、從師問學之良好傳統風氣。"
+                }
+            ]
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTimeline();
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        });
+
+        function updateTimer() {
+            const now = new Date();
+            document.getElementById('todayText').innerText = now.toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' });
+
+            const diff = EXAM_DATE - now;
+            if (diff > 0) {
+                document.getElementById('dDays').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('dHours').innerText = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+                document.getElementById('dMins').innerText = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+                document.getElementById('dSecs').innerText = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+            } else {
+                document.getElementById('dDays').innerText = "0";
+                document.getElementById('dHours').innerText = "00";
+                document.getElementById('dMins').innerText = "00";
+                document.getElementById('dSecs').innerText = "00";
+            }
+
+            let nextMock = MOCK_EXAMS.find(m => new Date(m.date + "T08:00:00") > now) || MOCK_EXAMS[MOCK_EXAMS.length - 1];
+            const mockDiff = new Date(nextMock.date + "T08:00:00") - now;
+
+            document.getElementById('mockTitle').innerText = nextMock.name;
+            document.getElementById('mockDate').innerText = "日期：" + nextMock.date;
+            document.getElementById('mockRange').innerText = "範圍：" + nextMock.range;
+            document.getElementById('stageBlessing').innerText = nextMock.tip;
+
+            if (mockDiff > 0) {
+                document.getElementById('mockDays').innerText = Math.floor(mockDiff / (1000 * 60 * 60 * 24));
+            } else {
+                document.getElementById('mockDays').innerText = "0";
+            }
+        }
+
+        function renderTimeline() {
+            const list = document.getElementById('timelineList');
+            list.innerHTML = '';
+            const now = new Date();
+
+            MOCK_EXAMS.forEach(m => {
+                const mDate = new Date(m.date + "T08:00:00");
+                const isPast = now > mDate;
+
+                const row = document.createElement('div');
+                row.className = `p-3 rounded-xl border flex flex-col sm:flex-row justify-between sm:items-center gap-1.5 ${
+                    isPast ? 'bg-slate-900/30 border-slate-800 text-slate-500' : 'bg-slate-900/80 border-slate-700 text-slate-100'
+                }`;
+                row.innerHTML = `
+                    <div class="flex items-center space-x-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full ${isPast ? 'bg-slate-600' : 'bg-amber-400'}"></span>
+                        <span class="font-bold">${m.name}</span>
+                    </div>
+                    <div class="flex items-center space-x-5 text-slate-400 text-sm">
+                        <span>${m.range}</span>
+                        <span class="font-mono text-amber-300 font-bold">${m.date}</span>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        // Alpine.js 應用邏輯
+        function portalApp() {
+            return {
+                subTab: 'texts',
+                currentArtId: 5,
+                currentArticle: DEFAULT_SHI_SHUO_DATA,
+                submitted: false,
+                score: 0,
+                userAnswers: Array(10).fill(null),
+                checkedList: JSON.parse(localStorage.getItem('checked_116_art_ids') || '[]'),
+
+                articlesManifest: [
+                    { id: 1, title: "燭之武退秦師", era: "先秦" },
+                    { id: 2, title: "庖丁解牛", era: "先秦" },
+                    { id: 3, title: "蘭亭集序", era: "魏晉" },
+                    { id: 4, title: "桃花源記", era: "魏晉" },
+                    { id: 5, title: "師說", era: "唐代" },
+                    { id: 6, title: "種樹郭橐駝傳", era: "唐代" },
+                    { id: 7, title: "夢溪筆談選", era: "宋代" },
+                    { id: 8, title: "岳陽樓記", era: "宋代" },
+                    { id: 9, title: "赤壁賦", era: "宋代" },
+                    { id: 10, title: "郁離子選", era: "明代" },
+                    { id: 11, title: "天工開物選", era: "明代" },
+                    { id: 12, title: "賈探春敏慧興利", era: "清代" },
+                    { id: 13, title: "臺煤減稅片", era: "臺灣古典" },
+                    { id: 14, title: "清代臺灣鐵路買票收費章程", era: "臺灣古典" }
+                ],
+
+                init() {
+                    // 初始化直接綁定師說
+                    this.currentArticle = DEFAULT_SHI_SHUO_DATA;
+                },
+
+                async loadArticle(artId) {
+                    this.currentArtId = artId;
+                    
+                    // 若是師說，直接使用內建資料庫
+                    if (artId === 5) {
+                        this.currentArticle = DEFAULT_SHI_SHUO_DATA;
+                        this.resetQuiz();
+                        this.scrollToStudy();
+                        return;
+                    }
+
+                    // 其他篇章嘗試從 data/articles/ 讀取
+                    try {
+                        const filename = `data/articles/art_${String(artId).padStart(2, '0')}.json`;
+                        const res = await fetch(filename);
+                        if (res.ok) {
+                            this.currentArticle = await res.json();
+                            this.resetQuiz();
+                            this.scrollToStudy();
+                        } else {
+                            alert(`篇目 [第 ${artId} 篇] 的資料檔 (${filename}) 正在透過 Antigravity 產製中，敬請期待！`);
+                        }
+                    } catch (e) {
+                        alert(`篇目 [第 ${artId} 篇] 尚未加入或連線異常，正在透過 Antigravity 建置中！`);
+                    }
+                },
+
+                scrollToStudy() {
+                    const el = document.getElementById('article-study');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                },
+
+                toggleCheck(artId) {
+                    if (this.checkedList.includes(artId)) {
+                        this.checkedList = this.checkedList.filter(id => id !== artId);
+                    } else {
+                        this.checkedList.push(artId);
+                    }
+                    localStorage.setItem('checked_116_art_ids', JSON.stringify(this.checkedList));
+                },
+
+                submitQuiz() {
+                    let total = 0;
+                    this.currentArticle.quiz.forEach((q, i) => {
+                        if (this.userAnswers[i] === q.ans) {
+                            total += 10;
+                        }
+                    });
+                    this.score = total;
+                    this.submitted = true;
+                },
+
+                resetQuiz() {
+                    this.userAnswers = Array(10).fill(null);
+                    this.submitted = false;
+                    this.score = 0;
+                }
+            };
+        }
+    </script>
+</body>
+</html>
